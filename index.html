@@ -85,6 +85,11 @@
         <a href="#about">About</a>
         <a href="#journey">Journey</a>
         <a href="#process">Process</a>
+        <!-- TODO: Place your real resume PDF at assets/Pasindu-Piumal-CV.pdf (or swap href to a Google Drive / PDF URL) -->
+        <a href="assets/Pasindu-Piumal-CV.pdf" download="Pasindu-Piumal-CV.pdf" class="nav-cv" id="navCvBtn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download CV
+        </a>
         <a href="#contact" class="nav-cta">
           <span class="status-dot" aria-hidden="true"></span>
           Let's talk
@@ -736,32 +741,35 @@
           <div class="journey-panel reveal-up">
             <h3 class="panel-heading">Competitions &amp; Awards</h3>
             <div class="awards-list">
-              <article class="award-row spotlight-card">
+              <article class="award-row spotlight-card is-clickable" data-award="award-1" tabindex="0" role="button" aria-label="View certificate for Competition Name">
                 <div class="award-rank rank-gold">1st</div>
                 <div class="award-content">
                   <div class="award-meta">Organizer · 20XX</div>
                   <h4>Competition Name</h4>
                   <p>What you engineered and what made the solution stand out to the judging panel.</p>
+                  <span class="award-view-link">↳ View certificate &amp; links</span>
                 </div>
                 <span class="award-plus" aria-hidden="true">+</span>
               </article>
 
-              <article class="award-row">
+              <article class="award-row spotlight-card is-clickable" data-award="award-2" tabindex="0" role="button" aria-label="View certificate for Hackathon Name">
                 <div class="award-rank rank-silver">2nd</div>
                 <div class="award-content">
                   <div class="award-meta">Organizer · 20XX</div>
                   <h4>Hackathon Name</h4>
                   <p>The problem tackled, architecture shipped under time pressure, and final result.</p>
+                  <span class="award-view-link">↳ View certificate &amp; links</span>
                 </div>
                 <span class="award-plus" aria-hidden="true">+</span>
               </article>
 
-              <article class="award-row">
+              <article class="award-row spotlight-card is-clickable" data-award="award-3" tabindex="0" role="button" aria-label="View certificate for Competition Name">
                 <div class="award-rank rank-merit">Top 10</div>
                 <div class="award-content">
                   <div class="award-meta">Organizer · 20XX</div>
                   <h4>Competition Name</h4>
                   <p>National finalist placement, team role, and technical highlight.</p>
+                  <span class="award-view-link">↳ View certificate &amp; links</span>
                 </div>
                 <span class="award-plus" aria-hidden="true">+</span>
               </article>
@@ -932,48 +940,123 @@
 
   </main>
 
-  <!-- Interactive Case-Study Slide-Over Drawer -->
-  <div class="drawer-backdrop" id="caseBackdrop" aria-hidden="true"></div>
-  <aside class="case-drawer" id="caseDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true">
-    <div class="drawer-header">
-      <div class="drawer-meta">
-        <span class="drawer-num" id="drawerNum">01</span>
-        <span class="drawer-cat" id="drawerCat">SaaS Platform</span>
-      </div>
-      <button type="button" class="drawer-close" id="drawerClose" aria-label="Close case study">✕</button>
-    </div>
-    <div class="drawer-body">
-      <h2 class="drawer-title" id="drawerTitle">Project One</h2>
-      <p class="drawer-summary" id="drawerSummary"></p>
+  <!-- Full-Window Case-Study Modal Overlay -->
+  <div class="case-modal" id="caseModal" role="dialog" aria-modal="true" aria-labelledby="caseTitle" aria-hidden="true" data-lenis-prevent>
+    <div class="case-topbar">
+      <div class="container case-topbar-inner">
+        <button type="button" class="case-back-btn" id="caseBackBtn">
+          <span aria-hidden="true">←</span> Back to Selected Work
+        </button>
 
-      <div class="drawer-metrics" id="drawerMetrics"></div>
+        <div class="case-top-meta">
+          <span class="case-num" id="caseNum">01 / 04</span>
+          <span class="case-cat" id="caseCat">SaaS Platform</span>
+        </div>
 
-      <div class="drawer-section">
-        <h3>Problem &amp; Context</h3>
-        <p id="drawerProblem"></p>
-      </div>
-
-      <div class="drawer-section">
-        <h3>Architecture &amp; Engineering</h3>
-        <p id="drawerArch"></p>
-      </div>
-
-      <div class="drawer-section">
-        <h3>Key Highlights</h3>
-        <ul class="drawer-highlights" id="drawerHighlights"></ul>
-      </div>
-
-      <div class="drawer-section">
-        <h3>Tech Stack</h3>
-        <ul class="project-tags" id="drawerTags"></ul>
-      </div>
-
-      <div class="drawer-actions">
-        <a href="#contact" class="btn btn-primary" id="drawerContactBtn">Discuss a similar build →</a>
-        <a href="https://github.com/whoispasindu" target="_blank" rel="noopener noreferrer" class="btn btn-outline" id="drawerRepoBtn">View on GitHub ↗</a>
+        <div class="case-top-actions">
+          <button type="button" class="case-nav-btn" id="casePrevBtn" aria-label="Previous project">← Prev</button>
+          <button type="button" class="case-nav-btn" id="caseNextBtn" aria-label="Next project">Next →</button>
+          <button type="button" class="case-close-btn" id="caseCloseBtn" aria-label="Close case study">✕</button>
+        </div>
       </div>
     </div>
-  </aside>
+
+    <div class="case-scroll" id="caseScroll">
+      <div class="container case-content">
+        <!-- Editorial Header -->
+        <header class="case-hero">
+          <div class="case-kicker" id="caseKicker">01 / SaaS Platform</div>
+          <h2 class="case-title" id="caseTitle">Project One</h2>
+          <p class="case-summary" id="caseSummary"></p>
+
+          <div class="case-specs" id="caseSpecs"></div>
+        </header>
+
+        <!-- Visual Showcase & Image Gallery -->
+        <section class="case-gallery" id="caseGallery" aria-label="Project visuals and screens"></section>
+
+        <!-- Key Metrics Strip -->
+        <div class="case-metrics" id="caseMetrics"></div>
+
+        <!-- System Architecture Flow -->
+        <section class="case-arch-band">
+          <div class="case-section-label">System Architecture Flow</div>
+          <div class="case-flow" id="caseFlow"></div>
+        </section>
+
+        <!-- Deep-Dive Editorial Details -->
+        <div class="case-details-grid">
+          <div class="case-detail-block">
+            <div class="case-section-label">01 / Problem &amp; Context</div>
+            <p id="caseProblem"></p>
+          </div>
+          <div class="case-detail-block">
+            <div class="case-section-label">02 / Architecture &amp; Engineering</div>
+            <p id="caseArch"></p>
+          </div>
+          <div class="case-detail-block">
+            <div class="case-section-label">03 / Key Engineering Highlights</div>
+            <ul class="drawer-highlights" id="caseHighlights"></ul>
+          </div>
+          <div class="case-detail-block">
+            <div class="case-section-label">04 / Technologies Used</div>
+            <ul class="project-tags" id="caseTags"></ul>
+          </div>
+        </div>
+
+        <!-- Bottom Action Footer -->
+        <footer class="case-footer-bar">
+          <div class="case-footer-actions">
+            <a href="#contact" class="btn btn-primary" id="caseContactBtn">Discuss a similar build →</a>
+            <a href="https://github.com/whoispasindu" target="_blank" rel="noopener noreferrer" class="btn btn-outline" id="caseRepoBtn">View on GitHub ↗</a>
+          </div>
+          <button type="button" class="case-next-big" id="caseNextBigBtn">
+            <span>Next project</span>
+            <strong id="caseNextTitle">Project Two →</strong>
+          </button>
+        </footer>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full-Window Certificate & Award Viewer Modal -->
+  <div class="cert-modal" id="certModal" role="dialog" aria-modal="true" aria-labelledby="certTitle" aria-hidden="true" data-lenis-prevent>
+    <div class="cert-backdrop" id="certBackdrop"></div>
+    <div class="cert-window">
+      <div class="cert-topbar">
+        <div class="cert-top-meta">
+          <span class="cert-rank-pill" id="certRankPill">1st Place</span>
+          <span class="cert-org-meta" id="certOrgMeta">Organizer · 20XX</span>
+        </div>
+        <div class="cert-top-actions">
+          <button type="button" class="case-nav-btn" id="certPrevBtn" aria-label="Previous award">← Prev</button>
+          <button type="button" class="case-nav-btn" id="certNextBtn" aria-label="Next award">Next →</button>
+          <button type="button" class="case-close-btn" id="certCloseBtn" aria-label="Close certificate viewer">✕</button>
+        </div>
+      </div>
+
+      <div class="cert-body">
+        <!-- Certificate Image or Architectural Digital Plaque -->
+        <div class="cert-visual-stage" id="certVisualStage"></div>
+
+        <!-- Award Details & Verification Links -->
+        <div class="cert-details">
+          <div class="case-section-label" id="certCategory">Competition Achievement</div>
+          <h2 class="cert-title" id="certTitle">Competition Name</h2>
+          <p class="cert-desc" id="certDesc"></p>
+
+          <div class="cert-info-grid" id="certInfoGrid"></div>
+
+          <div class="cert-actions">
+            <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary" id="certVerifyBtn">
+              Verify / Open Certificate ↗
+            </a>
+            <button type="button" class="btn btn-outline" id="certDoneBtn">Back to Journey</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- Subtle toast notification for copy / placeholder feedback -->
   <div class="toast" id="siteToast" role="status" aria-live="polite"></div>

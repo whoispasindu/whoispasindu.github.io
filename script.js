@@ -171,6 +171,32 @@
 
   // Active nav highlighting
   var navAnchors = $$('.nav-links a[href^="#"]:not(.nav-cta)');
+
+  // Friendly check if CV PDF isn't uploaded to assets/ yet (downloads automatically once added!)
+  var navCvBtn = $('#navCvBtn');
+  if (navCvBtn) {
+    navCvBtn.addEventListener('click', function (e) {
+      var href = navCvBtn.getAttribute('href') || '';
+      if (href.indexOf('assets/') === 0) {
+        e.preventDefault();
+        fetch(href, { method: 'HEAD' }).then(function (res) {
+          if (res.ok) {
+            var a = document.createElement('a');
+            a.href = href;
+            a.download = navCvBtn.getAttribute('download') || 'Pasindu-Piumal-CV.pdf';
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            showToast('Downloading CV…');
+          } else {
+            showToast('Place your CV at assets/Pasindu-Piumal-CV.pdf to enable download.');
+          }
+        }).catch(function () {
+          showToast('Place your CV at assets/Pasindu-Piumal-CV.pdf to enable download.');
+        });
+      }
+    });
+  }
   if ('IntersectionObserver' in window) {
     var spy = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
@@ -324,15 +350,55 @@
   });
 
   /* =========================================================
-     Interactive Case-Study Slide-Over Drawer
-     TODO: Replace sample case study details & links with your real projects
+     Full-Window In-Site Case-Study Modal (with Visual Gallery & Prev/Next)
+     TODO: Replace sample case study details, images & links with your real projects.
+     To show real screenshots, add image URLs to the `images` array on any project.
      ========================================================= */
+  var CASE_ORDER = ['project-1', 'project-2', 'project-3', 'project-4'];
   var CASE_STUDIES = {
     'project-1': {
       num: '01',
       cat: 'SaaS Platform',
       title: 'Project One',
+      visualSel: '.v-dash',
       summary: 'A multi-tenant subscription analytics platform engineered for real-time revenue telemetry, role-based access control, and automated Stripe billing.',
+      specs: [
+        { label: 'Role', value: 'Full-Stack Engineer' },
+        { label: 'Scope', value: 'Web App · API · Billing' },
+        { label: 'Database', value: 'PostgreSQL' },
+        { label: 'Status', value: 'Production Ready' }
+      ],
+      // Optional: set heroImg / secondaryImgs to real screenshot paths (e.g. 'assets/p1-main.webp')
+      heroImg: '',
+      heroCaption: 'Interactive Revenue & Cohort Telemetry View',
+      sideCards: [
+        {
+          code: 'FIG 02',
+          caption: 'Billing & Role Permissions Matrix',
+          title: 'Multi-Tenant Access',
+          items: [
+            { tag: 'AUTH', label: 'JWT + Refresh' },
+            { tag: 'RBAC', label: 'Admin / Member' },
+            { tag: 'STRIPE', label: 'Webhook Sync' }
+          ]
+        },
+        {
+          code: 'FIG 03',
+          caption: 'Query Performance Pipeline',
+          title: 'Indexed Analytics',
+          items: [
+            { tag: 'VIEWS', label: 'Materialized SQL' },
+            { tag: 'CACHE', label: 'Sub-120ms Read' },
+            { tag: 'EXPORT', label: 'Instant CSV' }
+          ]
+        }
+      ],
+      flow: [
+        { name: 'React + TS', sub: 'Dashboard UI' },
+        { name: 'Node.js API', sub: 'REST + Auth' },
+        { name: 'Stripe Hooks', sub: 'Billing Sync' },
+        { name: 'PostgreSQL', sub: 'Indexed Views' }
+      ],
       metrics: [
         { value: '< 120ms', label: 'Median API latency' },
         { value: '99.98%', label: 'Production uptime' },
@@ -352,7 +418,44 @@
       num: '02',
       cat: 'Mobile App',
       title: 'Project Two',
+      visualSel: '.v-mobile',
       summary: 'Cross-platform iOS and Android logistics app with live courier GPS streaming, route ETAs, and instant push status updates.',
+      specs: [
+        { label: 'Role', value: 'Mobile & Backend Dev' },
+        { label: 'Platforms', value: 'iOS & Android' },
+        { label: 'Realtime', value: 'WebSockets + FCM' },
+        { label: 'Status', value: 'Cross-Platform' }
+      ],
+      heroImg: '',
+      heroCaption: 'Live Delivery Tracking & Courier Telemetry',
+      sideCards: [
+        {
+          code: 'FIG 02',
+          caption: 'Geolocation & Route Interpolation',
+          title: 'Smooth Map Sync',
+          items: [
+            { tag: 'GPS', label: 'Adaptive Poll' },
+            { tag: 'MAPS', label: 'Polyline ETA' },
+            { tag: 'BATTERY', label: 'Low-Drain BG' }
+          ]
+        },
+        {
+          code: 'FIG 03',
+          caption: 'Offline Queue & Push Delivery',
+          title: 'Resilient State',
+          items: [
+            { tag: 'FCM', label: 'Instant Push' },
+            { tag: 'CACHE', label: 'Offline Sync' },
+            { tag: 'PROOF', label: 'Photo Confirm' }
+          ]
+        }
+      ],
+      flow: [
+        { name: 'React Native', sub: 'iOS + Android' },
+        { name: 'Maps API', sub: 'Live Polylines' },
+        { name: 'WebSocket', sub: 'GPS Stream' },
+        { name: 'Firebase', sub: 'Auth + Push' }
+      ],
       metrics: [
         { value: 'iOS & Android', label: 'Single codebase' },
         { value: 'Real-Time', label: 'WebSocket GPS sync' },
@@ -372,7 +475,44 @@
       num: '03',
       cat: 'E-commerce',
       title: 'Project Three',
+      visualSel: '.v-shop',
       summary: 'A fast, conversion-focused online storefront featuring instant faceted search, persistent carts, secure payments, and a custom inventory admin panel.',
+      specs: [
+        { label: 'Role', value: 'Full-Stack Developer' },
+        { label: 'Framework', value: 'Next.js App Router' },
+        { label: 'Data Layer', value: 'MongoDB' },
+        { label: 'Performance', value: '98 Lighthouse' }
+      ],
+      heroImg: '',
+      heroCaption: 'Responsive Storefront & Instant Cart Experience',
+      sideCards: [
+        {
+          code: 'FIG 02',
+          caption: 'Faceted Catalog Search Pipeline',
+          title: 'Sub-Second Discovery',
+          items: [
+            { tag: 'ISR', label: 'Edge Cached' },
+            { tag: 'SEARCH', label: 'Instant Filter' },
+            { tag: 'VARIANTS', label: 'Live Stock' }
+          ]
+        },
+        {
+          code: 'FIG 03',
+          caption: 'Operations & Fulfillment Console',
+          title: 'Inventory Admin',
+          items: [
+            { tag: 'ORDERS', label: 'Status Track' },
+            { tag: 'PROMOS', label: 'Coupon Rules' },
+            { tag: 'EMAILS', label: 'Auto Receipts' }
+          ]
+        }
+      ],
+      flow: [
+        { name: 'Next.js SSR', sub: 'Storefront' },
+        { name: 'MongoDB', sub: 'Product Catalog' },
+        { name: 'Checkout API', sub: 'Multi-Currency' },
+        { name: 'Admin Portal', sub: 'Fulfillment' }
+      ],
       metrics: [
         { value: '98 / 100', label: 'Lighthouse performance' },
         { value: 'SSR + ISR', label: 'SEO product pages' },
@@ -392,7 +532,44 @@
       num: '04',
       cat: 'Backend & API',
       title: 'Project Four',
+      visualSel: '.v-api',
       summary: 'A high-throughput scheduling and booking backend powering web and mobile clients with atomic slot locking, Redis job queues, and email reminders.',
+      specs: [
+        { label: 'Role', value: 'Backend Architect' },
+        { label: 'Runtime', value: 'Node.js + Docker' },
+        { label: 'Infra', value: 'AWS + Redis' },
+        { label: 'Reliability', value: 'Atomic Locks' }
+      ],
+      heroImg: '',
+      heroCaption: 'Production Request Telemetry & Queue Throughput',
+      sideCards: [
+        {
+          code: 'FIG 02',
+          caption: 'Concurrency & Slot Reservation Guard',
+          title: 'Zero Double-Bookings',
+          items: [
+            { tag: 'LOCK', label: 'Atomic Tx' },
+            { tag: 'RATE', label: 'API Limits' },
+            { tag: 'AUTH', label: 'Scoped JWT' }
+          ]
+        },
+        {
+          code: 'FIG 03',
+          caption: 'Background Job & CI/CD Pipeline',
+          title: 'Async Workers',
+          items: [
+            { tag: 'REDIS', label: 'BullMQ Jobs' },
+            { tag: 'DOCKER', label: 'Zero-Downtime' },
+            { tag: 'LOGS', label: 'JSON Metrics' }
+          ]
+        }
+      ],
+      flow: [
+        { name: 'Clients', sub: 'Web + Mobile' },
+        { name: 'Node.js API', sub: 'Atomic Locks' },
+        { name: 'Redis Queue', sub: 'Async Workers' },
+        { name: 'AWS ECS', sub: 'Docker CI/CD' }
+      ],
       metrics: [
         { value: 'Zero', label: 'Double-booking races' },
         { value: 'Dockerized', label: 'CI/CD on AWS' },
@@ -410,60 +587,289 @@
     }
   };
 
-  var drawerEl = $('#caseDrawer');
-  var drawerBackdrop = $('#caseBackdrop');
-  var drawerClose = $('#drawerClose');
-  var drawerContactBtn = $('#drawerContactBtn');
+  var caseModal = $('#caseModal');
+  var caseScroll = $('#caseScroll');
+  var caseBackBtn = $('#caseBackBtn');
+  var caseCloseBtn = $('#caseCloseBtn');
+  var casePrevBtn = $('#casePrevBtn');
+  var caseNextBtn = $('#caseNextBtn');
+  var caseNextBigBtn = $('#caseNextBigBtn');
+  var caseContactBtn = $('#caseContactBtn');
+  var activeCaseId = null;
 
-  function openCaseDrawer(id) {
+  function renderCaseModal(id) {
     var cs = CASE_STUDIES[id];
-    if (!cs || !drawerEl) return;
-    $('#drawerNum').textContent = cs.num;
-    $('#drawerCat').textContent = cs.cat;
-    $('#drawerTitle').textContent = cs.title;
-    $('#drawerSummary').textContent = cs.summary;
-    $('#drawerProblem').textContent = cs.problem;
-    $('#drawerArch').textContent = cs.arch;
-    $('#drawerRepoBtn').href = cs.repo;
+    if (!cs || !caseModal) return;
+    activeCaseId = id;
+    var idx = CASE_ORDER.indexOf(id);
+    var nextId = CASE_ORDER[(idx + 1) % CASE_ORDER.length];
+    var nextCs = CASE_STUDIES[nextId];
 
-    $('#drawerMetrics').innerHTML = cs.metrics.map(function (m) {
+    $('#caseNum').textContent = cs.num + ' / 0' + CASE_ORDER.length;
+    $('#caseCat').textContent = cs.cat;
+    $('#caseKicker').textContent = cs.num + ' / ' + cs.cat;
+    $('#caseTitle').textContent = cs.title;
+    $('#caseSummary').textContent = cs.summary;
+    $('#caseProblem').textContent = cs.problem;
+    $('#caseArch').textContent = cs.arch;
+    $('#caseRepoBtn').href = cs.repo;
+    $('#caseNextTitle').textContent = nextCs.title + ' →';
+
+    $('#caseSpecs').innerHTML = cs.specs.map(function (sp) {
+      return '<div class="case-spec"><span>' + esc(sp.label) + '</span><strong>' + esc(sp.value) + '</strong></div>';
+    }).join('');
+
+    $('#caseMetrics').innerHTML = cs.metrics.map(function (m) {
       return '<div class="dm-card"><strong>' + esc(m.value) + '</strong><span>' + esc(m.label) + '</span></div>';
     }).join('');
 
-    $('#drawerHighlights').innerHTML = cs.highlights.map(function (h) {
+    $('#caseFlow').innerHTML = cs.flow.map(function (f, i) {
+      var arrow = i < cs.flow.length - 1 ? '<span class="flow-arrow" aria-hidden="true">→</span>' : '';
+      return '<div class="flow-node"><span>' + esc(f.name) + '</span><small>' + esc(f.sub) + '</small></div>' + arrow;
+    }).join('');
+
+    $('#caseHighlights').innerHTML = cs.highlights.map(function (h) {
       return '<li>' + esc(h) + '</li>';
     }).join('');
 
-    $('#drawerTags').innerHTML = cs.tags.map(function (t) {
+    $('#caseTags').innerHTML = cs.tags.map(function (t) {
       return '<li>' + esc(t) + '</li>';
     }).join('');
 
-    drawerEl.classList.add('is-open');
-    drawerBackdrop.classList.add('is-open');
-    drawerEl.setAttribute('aria-hidden', 'false');
+    // Build visual showcase gallery: primary image (or cloned live UI mockup) + 2 structured visual frames
+    var gallery = $('#caseGallery');
+    var primaryStageHtml = '';
+    if (cs.heroImg) {
+      primaryStageHtml = '<img src="' + esc(cs.heroImg) + '" alt="' + esc(cs.title) + ' preview">';
+    } else {
+      var srcVisual = $(cs.visualSel);
+      primaryStageHtml = srcVisual ? srcVisual.innerHTML.replace(/id="[^"]*"/g, '') : '';
+    }
+
+    var sideHtml = cs.sideCards.map(function (sc) {
+      var blocks = sc.items.map(function (it) {
+        return '<div class="cw-block"><em>' + esc(it.tag) + '</em><strong>' + esc(it.label) + '</strong></div>';
+      }).join('');
+      return (
+        '<figure class="case-shot">' +
+          '<div class="case-shot-stage">' +
+            '<div class="case-wireframe">' +
+              '<div class="cw-bar"><strong>' + esc(sc.title) + '</strong><span>' + esc(sc.code) + '</span></div>' +
+              '<div class="cw-blocks">' + blocks + '</div>' +
+            '</div>' +
+          '</div>' +
+          '<figcaption class="case-shot-cap"><b>' + esc(sc.code) + '</b><span>' + esc(sc.caption) + '</span></figcaption>' +
+        '</figure>'
+      );
+    }).join('');
+
+    gallery.innerHTML =
+      '<figure class="case-shot">' +
+        '<div class="case-shot-stage">' + primaryStageHtml + '</div>' +
+        '<figcaption class="case-shot-cap"><b>FIG 01</b><span>' + esc(cs.heroCaption) + '</span></figcaption>' +
+      '</figure>' +
+      '<div class="case-gallery-side">' + sideHtml + '</div>';
+
+    if (caseScroll) caseScroll.scrollTop = 0;
+  }
+
+  function openCaseModal(id) {
+    renderCaseModal(id);
+    if (!caseModal) return;
+    caseModal.classList.add('is-open');
+    caseModal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
     if (lenis) lenis.stop();
   }
 
-  function closeCaseDrawer() {
-    if (!drawerEl || !drawerEl.classList.contains('is-open')) return;
-    drawerEl.classList.remove('is-open');
-    drawerBackdrop.classList.remove('is-open');
-    drawerEl.setAttribute('aria-hidden', 'true');
+  function closeCaseModal() {
+    if (!caseModal || !caseModal.classList.contains('is-open')) return;
+    caseModal.classList.remove('is-open');
+    caseModal.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
     if (lenis) lenis.start();
   }
 
+  function stepCaseModal(dir) {
+    if (!activeCaseId) return;
+    var idx = CASE_ORDER.indexOf(activeCaseId);
+    var targetIdx = (idx + dir + CASE_ORDER.length) % CASE_ORDER.length;
+    renderCaseModal(CASE_ORDER[targetIdx]);
+  }
+
   $$('[data-case]').forEach(function (trigger) {
     trigger.addEventListener('click', function () {
-      openCaseDrawer(trigger.getAttribute('data-case'));
+      openCaseModal(trigger.getAttribute('data-case'));
     });
   });
-  if (drawerClose) drawerClose.addEventListener('click', closeCaseDrawer);
-  if (drawerBackdrop) drawerBackdrop.addEventListener('click', closeCaseDrawer);
-  if (drawerContactBtn) drawerContactBtn.addEventListener('click', closeCaseDrawer);
+  if (caseBackBtn) caseBackBtn.addEventListener('click', closeCaseModal);
+  if (caseCloseBtn) caseCloseBtn.addEventListener('click', closeCaseModal);
+  if (casePrevBtn) casePrevBtn.addEventListener('click', function () { stepCaseModal(-1); });
+  if (caseNextBtn) caseNextBtn.addEventListener('click', function () { stepCaseModal(1); });
+  if (caseNextBigBtn) caseNextBigBtn.addEventListener('click', function () { stepCaseModal(1); });
+  if (caseContactBtn) caseContactBtn.addEventListener('click', closeCaseModal);
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') closeCaseDrawer();
+    if (!caseModal || !caseModal.classList.contains('is-open')) return;
+    if (e.key === 'Escape') closeCaseModal();
+    else if (e.key === 'ArrowRight') stepCaseModal(1);
+    else if (e.key === 'ArrowLeft') stepCaseModal(-1);
+  });
+
+  /* =========================================================
+     Interactive Competition Certificate & Credential Viewer
+     TODO: Add your real certificate images (e.g. certImg: 'assets/cert-1.webp')
+     and verification links (verifyUrl: 'https://...') below.
+     ========================================================= */
+  var AWARD_ORDER = ['award-1', 'award-2', 'award-3'];
+  var AWARDS_DATA = {
+    'award-1': {
+      rank: '1st Place',
+      category: 'Competition Achievement',
+      title: 'Competition Name',
+      org: 'Organizer',
+      year: '20XX',
+      role: 'Lead Full-Stack Developer',
+      credentialId: 'CERT-20XX-001',
+      desc: 'Awarded 1st place for designing and building a complete working product under competition constraints—standing out to the judges for technical execution, clean UX, and live reliability.',
+      certImg: '',     // e.g. 'assets/cert-competition-1.webp'
+      verifyUrl: ''    // e.g. 'https://drive.google.com/...' or Credly / LinkedIn credential URL
+    },
+    'award-2': {
+      rank: '2nd Place',
+      category: 'Hackathon Finalist',
+      title: 'Hackathon Name',
+      org: 'Organizer',
+      year: '20XX',
+      role: 'Full-Stack & Architecture',
+      credentialId: 'HACK-20XX-002',
+      desc: 'Secured 2nd place after shipping an end-to-end prototype—frontend, real-time API, and cloud deployment—within the hackathon sprint.',
+      certImg: '',
+      verifyUrl: ''
+    },
+    'award-3': {
+      rank: 'Top 10 Finalist',
+      category: 'National Competition',
+      title: 'Competition Name',
+      org: 'Organizer',
+      year: '20XX',
+      role: 'Software Engineer',
+      credentialId: 'FINAL-20XX-003',
+      desc: 'Ranked among the Top 10 national finalists for engineering a scalable technical solution evaluated on architecture, performance, and real-world impact.',
+      certImg: '',
+      verifyUrl: ''
+    }
+  };
+
+  var certModal = $('#certModal');
+  var certBackdrop = $('#certBackdrop');
+  var certCloseBtn = $('#certCloseBtn');
+  var certDoneBtn = $('#certDoneBtn');
+  var certPrevBtn = $('#certPrevBtn');
+  var certNextBtn = $('#certNextBtn');
+  var certVerifyBtn = $('#certVerifyBtn');
+  var activeAwardId = null;
+
+  function renderCertModal(id) {
+    var aw = AWARDS_DATA[id];
+    if (!aw || !certModal) return;
+    activeAwardId = id;
+
+    $('#certRankPill').textContent = aw.rank;
+    $('#certOrgMeta').textContent = aw.org + ' · ' + aw.year;
+    $('#certCategory').textContent = aw.category;
+    $('#certTitle').textContent = aw.title;
+    $('#certDesc').textContent = aw.desc;
+
+    $('#certInfoGrid').innerHTML =
+      '<div class="ci-item"><span>Organizer</span><strong>' + esc(aw.org) + '</strong></div>' +
+      '<div class="ci-item"><span>Year</span><strong>' + esc(aw.year) + '</strong></div>' +
+      '<div class="ci-item"><span>Role</span><strong>' + esc(aw.role) + '</strong></div>' +
+      '<div class="ci-item"><span>Credential ID</span><strong>' + esc(aw.credentialId) + '</strong></div>';
+
+    var stage = $('#certVisualStage');
+    if (aw.certImg) {
+      stage.innerHTML = '<img src="' + esc(aw.certImg) + '" alt="' + esc(aw.title) + ' certificate">';
+    } else {
+      stage.innerHTML =
+        '<div class="cert-plaque">' +
+          '<div class="cp-head"><span>' + esc(aw.org) + '</span><b>' + esc(aw.rank) + '</b></div>' +
+          '<div class="cp-center">' +
+            '<span class="cp-eyebrow">Certificate of Achievement</span>' +
+            '<strong class="cp-recipient">Pasindu Piumal</strong>' +
+            '<span class="cp-award-title">' + esc(aw.title) + '</span>' +
+          '</div>' +
+          '<div class="cp-foot">' +
+            '<span>ID: ' + esc(aw.credentialId) + '</span>' +
+            '<span class="cp-verified"><span class="status-dot"></span>Verified · ' + esc(aw.year) + '</span>' +
+          '</div>' +
+        '</div>';
+    }
+
+    if (certVerifyBtn) {
+      if (aw.verifyUrl) {
+        certVerifyBtn.href = aw.verifyUrl;
+        certVerifyBtn.removeAttribute('data-no-url');
+        certVerifyBtn.textContent = 'Verify / Open Certificate ↗';
+      } else {
+        certVerifyBtn.href = '#journey';
+        certVerifyBtn.setAttribute('data-no-url', 'true');
+        certVerifyBtn.textContent = 'Add Certificate Link / Image';
+      }
+    }
+  }
+
+  function openCertModal(id) {
+    renderCertModal(id);
+    if (!certModal) return;
+    certModal.classList.add('is-open');
+    certModal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    if (lenis) lenis.stop();
+  }
+
+  function closeCertModal() {
+    if (!certModal || !certModal.classList.contains('is-open')) return;
+    certModal.classList.remove('is-open');
+    certModal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    if (lenis) lenis.start();
+  }
+
+  function stepCertModal(dir) {
+    if (!activeAwardId) return;
+    var idx = AWARD_ORDER.indexOf(activeAwardId);
+    renderCertModal(AWARD_ORDER[(idx + dir + AWARD_ORDER.length) % AWARD_ORDER.length]);
+  }
+
+  $$('[data-award]').forEach(function (row) {
+    row.addEventListener('click', function () {
+      openCertModal(row.getAttribute('data-award'));
+    });
+    row.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openCertModal(row.getAttribute('data-award'));
+      }
+    });
+  });
+  if (certCloseBtn) certCloseBtn.addEventListener('click', closeCertModal);
+  if (certDoneBtn) certDoneBtn.addEventListener('click', closeCertModal);
+  if (certBackdrop) certBackdrop.addEventListener('click', closeCertModal);
+  if (certPrevBtn) certPrevBtn.addEventListener('click', function () { stepCertModal(-1); });
+  if (certNextBtn) certNextBtn.addEventListener('click', function () { stepCertModal(1); });
+  if (certVerifyBtn) {
+    certVerifyBtn.addEventListener('click', function (e) {
+      if (certVerifyBtn.getAttribute('data-no-url') === 'true') {
+        e.preventDefault();
+        showToast('Add your certificate URL or image in AWARDS_DATA inside script.js');
+      }
+    });
+  }
+  document.addEventListener('keydown', function (e) {
+    if (!certModal || !certModal.classList.contains('is-open')) return;
+    if (e.key === 'Escape') closeCertModal();
+    else if (e.key === 'ArrowRight') stepCertModal(1);
+    else if (e.key === 'ArrowLeft') stepCertModal(-1);
   });
 
   /* =========================================================
