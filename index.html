@@ -1,23 +1,987 @@
 <!DOCTYPE html>
-<html lang="en" >
+<html lang="en" class="no-js">
 <head>
   <meta charset="UTF-8">
-  <link rel='icon' href='favicon.ico' type='image/x-icon'/ >
-  <title> Pasnidu Piumal</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/5.0.0/normalize.min.css">
-  <link rel="stylesheet" href="./style.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pasindu Piumal — Full-Stack Software Engineer</title>
+  <meta name="description" content="Pasindu Piumal is a full-stack developer and Computer Science undergraduate who designs, builds, and launches web apps, mobile apps, APIs, and cloud systems.">
+  <meta name="theme-color" content="#f8f7f4">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://whoispasindu.github.io/">
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://whoispasindu.github.io/">
+  <meta property="og:title" content="Pasindu Piumal — Full-Stack Software Engineer">
+  <meta property="og:description" content="Full-stack developer building web applications, mobile apps, scalable APIs, and cloud infrastructure from idea to launch.">
+  <meta property="og:image" content="https://whoispasindu.github.io/assets/hero-quantum.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Pasindu Piumal — Full-Stack Software Engineer">
+  <meta name="twitter:description" content="Full-stack developer building web applications, mobile apps, scalable APIs, and cloud infrastructure from idea to launch.">
+  <meta name="twitter:image" content="https://whoispasindu.github.io/assets/hero-quantum.webp">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+  }
+  </script>
 </head>
 <body>
-<!-- partial:index.partial.html -->
-<link href='https://fonts.googleapis.com/css?family=Share+Tech+Mono' rel='stylesheet' type='text/css'>
 
-<div class="canvas-wrapper">
-  <h1>< PASINDU_PIUMAL /><span>|</span></h1>
-  
-  <canvas class="canvas"></canvas>
-</div>
-<!-- partial -->
-  <script src='https://cdnjs.cloudflare.com/ajax/libs/jquery/2.1.3/jquery.min.js'></script><script  src="./script.js"></script>
+  <!-- Subtle architectural paper grain overlay -->
+  <div class="paper-grain" aria-hidden="true"></div>
 
+  <!-- Fast Architectural Monogram Intro Curtain (~0.85s) -->
+  <div class="intro-curtain" id="introCurtain" aria-hidden="true">
+    <div class="curtain-core">
+      <svg class="curtain-mark" viewBox="0 0 40 40">
+        <path class="curtain-p" pathLength="1" d="M10 32V8h11a7.5 7.5 0 0 1 0 15h-5.5"/>
+        <rect class="curtain-bar" x="20.5" y="29.2" width="10" height="4" rx="2"/>
+      </svg>
+      <span class="curtain-label">PASINDU PIUMAL</span>
+    </div>
+  </div>
+
+  <!-- Scroll progress hairline -->
+  <div class="progress-rail" aria-hidden="true"><span id="progressBar"></span></div>
+
+  <!-- Continuous 60fps ambient architectural field flowing behind all scrolled sections -->
+  <canvas id="ambientCanvas" class="ambient-canvas" aria-hidden="true"></canvas>
+
+  <!-- Kinetic Precision Cursor (desktop fine-pointer only, hidden until first move) -->
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true">
+    <span class="cursor-ticks" aria-hidden="true"></span>
+    <span class="cursor-label" id="cursorLabel"></span>
+  </div>
+
+  <!-- ============ NAVIGATION ============ -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Pasindu Piumal, home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40">
+            <path class="mark-p" d="M10 32V8h11a7.5 7.5 0 0 1 0 15h-5.5"/>
+            <rect class="mark-bar" x="20.5" y="29.2" width="10" height="4" rx="2"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong class="brand-name">Pasindu Piumal</strong>
+          <span class="brand-role">Full-Stack Engineer</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary">
+        <a href="#capabilities">Capabilities</a>
+        <a href="#work">Work</a>
+        <a href="#about">About</a>
+        <a href="#journey">Journey</a>
+        <a href="#process">Process</a>
+        <a href="#contact" class="nav-cta">
+          <span class="status-dot" aria-hidden="true"></span>
+          Let's talk
+        </a>
+      </nav>
+
+      <div class="header-controls">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to Smoked Obsidian dark mode" aria-pressed="false" title="Toggle Light Alabaster / Smoked Obsidian">
+          <span class="theme-icon icon-sun" aria-hidden="true">☀</span>
+          <span class="theme-icon icon-moon" aria-hidden="true">◐</span>
+        </button>
+
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+    <div class="container">
+      <div class="hairline-rule" aria-hidden="true"><span class="reg">+</span><span class="rule-line"></span><span class="reg">+</span></div>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ============ PINNED HERO: STYLIZED 3D QUANTUM BACKDROP BEHIND TEXT ============ -->
+    <section class="hero-section" id="home">
+      <div class="hero-pin" id="heroPin">
+
+        <!-- Full-bleed stylized 3D tapered quantum sculpture sitting softly BEHIND the hero text -->
+        <div class="hero-backdrop" id="heroStage" aria-hidden="true">
+          <canvas id="quantumCanvas" class="quantum-canvas"></canvas>
+          <div class="hero-readability-veil"></div>
+        </div>
+
+        <!-- Architectural layer callouts on the outer edges (appear as layers deconstruct) -->
+        <div class="container hero-stage-overlay" aria-hidden="true">
+          <div class="stage-callouts" id="stageCallouts">
+            <div class="callout c-1" data-tier="0">
+              <span class="c-num">01</span>
+              <div class="c-body">
+                <strong>Interface</strong>
+                <span>React · Next.js · TypeScript</span>
+              </div>
+            </div>
+            <div class="callout c-2" data-tier="1">
+              <span class="c-num">02</span>
+              <div class="c-body">
+                <strong>Mobile</strong>
+                <span>React Native · iOS · Android</span>
+              </div>
+            </div>
+            <div class="callout c-3" data-tier="2">
+              <span class="c-num">03</span>
+              <div class="c-body">
+                <strong>Backend &amp; API</strong>
+                <span>Node.js · Python · PostgreSQL</span>
+              </div>
+            </div>
+            <div class="callout c-4" data-tier="3">
+              <span class="c-num">04</span>
+              <div class="c-body">
+                <strong>Cloud Core</strong>
+                <span>Docker · AWS · CI/CD</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Centered, high-contrast client-first hero typography floating in front -->
+        <div class="container hero-centered">
+          <p class="availability-pill hero-reveal">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Open for projects &amp; collaborations</span>
+          </p>
+
+          <h1 class="hero-title hero-reveal">
+            I engineer <em>every layer</em><br>
+            of your product.
+          </h1>
+
+          <p class="hero-sub hero-reveal">
+            I'm <strong>Pasindu Piumal</strong>, a full-stack developer and Computer Science undergraduate.
+            From responsive web and mobile interfaces to resilient APIs, databases, and cloud infrastructure—I build complete software ready for real users.
+          </p>
+
+          <p class="hero-terminal hero-reveal" aria-hidden="true">
+            <span class="term-prompt">~/pasindu $</span>
+            <span>shipping</span>
+            <span class="term-typed" id="typed">web applications</span><span class="term-caret">_</span>
+          </p>
+
+          <div class="hero-actions hero-reveal">
+            <a href="#work" class="btn btn-primary">
+              See my work
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </a>
+            <a href="#contact" class="btn btn-outline">Start a project</a>
+          </div>
+
+          <div class="stage-controls hero-reveal">
+            <button type="button" class="stage-btn" id="explodeToggle" aria-pressed="false">
+              <span class="stage-btn-icon" aria-hidden="true">⇕</span>
+              <span id="explodeToggleLabel">Deconstruct layers</span>
+            </button>
+            <span class="stage-hint">↻ Drag background to orbit · Scroll to separate</span>
+          </div>
+        </div>
+
+        <!-- Bottom scroll indicator -->
+        <div class="container hero-bottom-bar">
+          <div class="hairline-rule" aria-hidden="true"><span class="reg">+</span><span class="rule-line"></span><span class="reg">+</span></div>
+          <div class="hero-scroll-meta">
+            <span class="meta-mono">SCROLL TO DECONSTRUCT STACK</span>
+            <a href="#capabilities" class="scroll-pill">↳ Explore capabilities</a>
+            <span class="meta-mono" id="heroProgressReadout">LAYER DEPTH 00%</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TECH STACK MARQUEE ============ -->
+    <!-- TODO: Adjust this list to the technologies you actively use. -->
+    <section class="stack-strip" aria-label="Technologies I work with">
+      <div class="marquee">
+        <div class="marquee-track">
+          <span>React</span><span>Next.js</span><span>TypeScript</span><span>Node.js</span><span>Express</span>
+          <span>Python</span><span>PostgreSQL</span><span>MongoDB</span><span>Firebase</span><span>React Native</span>
+        </div>
+      </div>
+      <div class="marquee marquee-reverse">
+        <div class="marquee-track">
+          <span>Docker</span><span>AWS</span><span>Tailwind CSS</span><span>GraphQL</span><span>REST APIs</span>
+          <span>Redis</span><span>Git</span><span>CI/CD</span><span>Figma</span><span>Linux</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 01 / CAPABILITIES (4 SCULPTURAL PILLARS) ============ -->
+    <section class="section" id="capabilities">
+      <div class="container">
+        <div class="hairline-rule section-rule" aria-hidden="true"><span class="reg">+</span><span class="rule-line"></span><span class="reg">+</span></div>
+
+        <div class="section-header">
+          <div class="section-kicker">01 / Capabilities</div>
+          <div class="section-heading-row">
+            <h2 class="section-title reveal-up">Whatever your product needs, <em>end to end.</em></h2>
+            <p class="section-lead reveal-up">
+              Each layer of the stack above translates into clean, dependable software. I handle frontend, mobile, APIs, and deployment so nothing gets lost between handoffs.
+            </p>
+          </div>
+        </div>
+
+        <div class="pillars-grid">
+          <!-- Pillar 01: Web Applications (Stylized Isometric Viewport Schematic) -->
+          <article class="pillar-card reveal-card spotlight-card" data-tilt-3d="6">
+            <span class="corner tl" aria-hidden="true">+</span>
+            <span class="corner tr" aria-hidden="true">+</span>
+            <span class="corner bl" aria-hidden="true">+</span>
+            <span class="corner br" aria-hidden="true">+</span>
+            <div class="pillar-art art-web" aria-hidden="true">
+              <svg viewBox="0 0 280 240" class="stylized-svg">
+                <defs>
+                  <linearGradient id="warmSheet" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#faf9f6"/>
+                    <stop offset="100%" stop-color="#e5dfd3"/>
+                  </linearGradient>
+                  <linearGradient id="amberSheet" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#ecd4b3" stop-opacity="0.72"/>
+                    <stop offset="100%" stop-color="#c9a36a" stop-opacity="0.28"/>
+                  </linearGradient>
+                </defs>
+                <!-- Architectural blueprint grid -->
+                <g stroke="#d8d3c7" stroke-width="0.8">
+                  <line x1="20" y1="60" x2="260" y2="60"/><line x1="20" y1="120" x2="260" y2="120"/><line x1="20" y1="180" x2="260" y2="180"/>
+                  <line x1="70" y1="20" x2="70" y2="220"/><line x1="140" y1="20" x2="140" y2="220"/><line x1="210" y1="20" x2="210" y2="220"/>
+                </g>
+                <!-- Back stylized glass plane -->
+                <g class="svg-layer layer-back">
+                  <rect x="64" y="42" width="152" height="106" rx="12" fill="url(#warmSheet)" stroke="#bdb7a8" stroke-width="1.2"/>
+                  <line x1="64" y1="64" x2="216" y2="64" stroke="#d3cec1" stroke-width="1"/>
+                  <circle cx="78" cy="53" r="2.5" fill="#bdb7a8"/><circle cx="88" cy="53" r="2.5" fill="#bdb7a8"/><circle cx="98" cy="53" r="2.5" fill="#bdb7a8"/>
+                </g>
+                <!-- Mid translucent amber plane -->
+                <g class="svg-layer layer-mid">
+                  <rect x="44" y="74" width="156" height="104" rx="12" fill="url(#amberSheet)" stroke="#a98344" stroke-width="1.3"/>
+                  <rect x="60" y="92" width="44" height="68" rx="6" fill="rgba(250,249,246,0.75)" stroke="#a98344" stroke-width="0.9"/>
+                  <rect x="114" y="92" width="70" height="28" rx="6" fill="rgba(250,249,246,0.75)" stroke="#a98344" stroke-width="0.9"/>
+                  <rect x="114" y="128" width="70" height="32" rx="6" fill="rgba(250,249,246,0.75)" stroke="#a98344" stroke-width="0.9"/>
+                </g>
+                <!-- Foreground stylized focus card -->
+                <g class="svg-layer layer-front">
+                  <rect x="118" y="108" width="118" height="84" rx="10" fill="#151413" stroke="#a98344" stroke-width="1.1"/>
+                  <polyline points="134,166 154,148 172,156 196,132 220,138" fill="none" stroke="#c24e24" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle cx="196" cy="132" r="4" fill="#1c8a56"/>
+                  <line x1="134" y1="124" x2="176" y2="124" stroke="#f2f0eb" stroke-width="2.2" stroke-linecap="round" opacity="0.75"/>
+                </g>
+              </svg>
+            </div>
+            <div class="pillar-body">
+              <div class="pillar-meta">
+                <span class="pillar-num">01</span>
+                <span class="pillar-tag">Frontend</span>
+              </div>
+              <h3>Web Applications</h3>
+              <p>Fast, intuitive dashboards, SaaS platforms, customer portals, and internal tools built for everyday usability.</p>
+              <ul class="mini-tags"><li>React</li><li>Next.js</li><li>TypeScript</li></ul>
+            </div>
+          </article>
+
+          <!-- Pillar 02: Mobile Apps (Stylized Kinetic Orbital Compass & Device) -->
+          <article class="pillar-card reveal-card spotlight-card" data-tilt-3d="6">
+            <span class="corner tl" aria-hidden="true">+</span>
+            <span class="corner tr" aria-hidden="true">+</span>
+            <span class="corner bl" aria-hidden="true">+</span>
+            <span class="corner br" aria-hidden="true">+</span>
+            <div class="pillar-art art-mobile" aria-hidden="true">
+              <svg viewBox="0 0 280 240" class="stylized-svg">
+                <!-- Stylized tilted orbital rings -->
+                <g class="svg-orbit orbit-slow" style="transform-origin: 140px 120px;">
+                  <ellipse cx="140" cy="120" rx="96" ry="44" transform="rotate(-24 140 120)" fill="none" stroke="#a98344" stroke-width="1.2" stroke-dasharray="5 5"/>
+                  <circle cx="226" cy="82" r="4.5" fill="#c24e24"/>
+                </g>
+                <g class="svg-orbit orbit-rev" style="transform-origin: 140px 120px;">
+                  <ellipse cx="140" cy="120" rx="84" ry="38" transform="rotate(28 140 120)" fill="none" stroke="#bdb7a8" stroke-width="1.2"/>
+                  <circle cx="66" cy="82" r="4" fill="#1c8a56"/>
+                </g>
+                <circle cx="140" cy="120" r="72" fill="rgba(222,196,160,0.16)" stroke="#d6d2c7" stroke-width="1"/>
+                <!-- Minimalist geometric mobile silhouette -->
+                <g class="svg-float">
+                  <rect x="104" y="48" width="72" height="144" rx="16" fill="#faf9f6" stroke="#151413" stroke-width="2"/>
+                  <rect x="111" y="56" width="58" height="128" rx="10" fill="#151413"/>
+                  <rect x="128" y="62" width="24" height="3.5" rx="2" fill="#4c4a45"/>
+                  <!-- Stylized route wave inside screen -->
+                  <path d="M122 146 C 132 138, 134 106, 150 108 S 158 92, 160 86" fill="none" stroke="#c24e24" stroke-width="2.2" stroke-linecap="round"/>
+                  <circle cx="160" cy="86" r="4" fill="#1c8a56"/>
+                  <rect x="120" y="160" width="40" height="12" rx="6" fill="#2b2926" stroke="#a98344" stroke-width="0.8"/>
+                </g>
+              </svg>
+            </div>
+            <div class="pillar-body">
+              <div class="pillar-meta">
+                <span class="pillar-num">02</span>
+                <span class="pillar-tag">Cross-Platform</span>
+              </div>
+              <h3>Mobile Apps</h3>
+              <p>Smooth iOS and Android apps built from a single maintainable codebase, wired directly to your live backend.</p>
+              <ul class="mini-tags"><li>React Native</li><li>Firebase</li><li>Push &amp; Maps</li></ul>
+            </div>
+          </article>
+
+          <!-- Pillar 03: Backend & APIs (Stylized Circuit Bus & Node Graph) -->
+          <article class="pillar-card reveal-card spotlight-card" data-tilt-3d="6">
+            <span class="corner tl" aria-hidden="true">+</span>
+            <span class="corner tr" aria-hidden="true">+</span>
+            <span class="corner bl" aria-hidden="true">+</span>
+            <span class="corner br" aria-hidden="true">+</span>
+            <div class="pillar-art art-backend" aria-hidden="true">
+              <svg viewBox="0 0 280 240" class="stylized-svg">
+                <!-- Precision radial circuit lines -->
+                <g stroke="#b8b2a4" stroke-width="1.3" fill="none">
+                  <path id="bus1" d="M40 72 H92 L114 96"/>
+                  <path id="bus2" d="M40 168 H92 L114 144"/>
+                  <path id="bus3" d="M240 72 H188 L166 96"/>
+                  <path id="bus4" d="M240 168 H188 L166 144"/>
+                  <line x1="140" y1="30" x2="140" y2="78"/>
+                  <line x1="140" y1="162" x2="140" y2="210"/>
+                </g>
+                <!-- Animated stylized data pulses along bus lines -->
+                <circle r="3.8" fill="#c24e24"><animateMotion dur="2.8s" repeatCount="indefinite"><mpath href="#bus1"/></animateMotion></circle>
+                <circle r="3.8" fill="#1c8a56"><animateMotion dur="3.2s" repeatCount="indefinite"><mpath href="#bus3"/></animateMotion></circle>
+                <circle r="3.5" fill="#a98344"><animateMotion dur="3.4s" repeatCount="indefinite"><mpath href="#bus2"/></animateMotion></circle>
+                <!-- Outer geometric ring & terminal nodes -->
+                <circle cx="140" cy="120" r="66" fill="none" stroke="#d8d3c7" stroke-width="1" stroke-dasharray="4 4"/>
+                <circle cx="40" cy="72" r="5" fill="#faf9f6" stroke="#151413" stroke-width="1.5"/>
+                <circle cx="40" cy="168" r="5" fill="#faf9f6" stroke="#151413" stroke-width="1.5"/>
+                <circle cx="240" cy="72" r="5" fill="#faf9f6" stroke="#151413" stroke-width="1.5"/>
+                <circle cx="240" cy="168" r="5" fill="#faf9f6" stroke="#151413" stroke-width="1.5"/>
+                <circle cx="140" cy="30" r="4.5" fill="#a98344"/>
+                <circle cx="140" cy="210" r="4.5" fill="#a98344"/>
+                <!-- Central stylized hexagonal / diamond processor core -->
+                <g class="svg-pulse" style="transform-origin: 140px 120px;">
+                  <polygon points="140,74 182,120 140,166 98,120" fill="rgba(222,196,160,0.28)" stroke="#a98344" stroke-width="1.4"/>
+                  <rect x="116" y="96" width="48" height="48" rx="8" fill="#151413" stroke="#a98344" stroke-width="1.4"/>
+                  <rect x="128" y="108" width="24" height="24" rx="4" fill="none" stroke="#c24e24" stroke-width="1.5"/>
+                  <circle cx="140" cy="120" r="4" fill="#1c8a56"/>
+                </g>
+              </svg>
+            </div>
+            <div class="pillar-body">
+              <div class="pillar-meta">
+                <span class="pillar-num">03</span>
+                <span class="pillar-tag">Architecture</span>
+              </div>
+              <h3>Backend &amp; APIs</h3>
+              <p>Secure servers, relational and document databases, authentication, payment processing, and third-party integrations.</p>
+              <ul class="mini-tags"><li>Node.js</li><li>Python</li><li>PostgreSQL</li></ul>
+            </div>
+          </article>
+
+          <!-- Pillar 04: Cloud & DevOps (Stylized Concentric Tapered Orbits) -->
+          <article class="pillar-card reveal-card spotlight-card" data-tilt-3d="6">
+            <span class="corner tl" aria-hidden="true">+</span>
+            <span class="corner tr" aria-hidden="true">+</span>
+            <span class="corner bl" aria-hidden="true">+</span>
+            <span class="corner br" aria-hidden="true">+</span>
+            <div class="pillar-art art-cloud" aria-hidden="true">
+              <svg viewBox="0 0 280 240" class="stylized-svg">
+                <!-- Vertical telemetry spine -->
+                <line x1="140" y1="36" x2="140" y2="204" stroke="#bdb7a8" stroke-width="1.2" stroke-dasharray="3 4"/>
+                <!-- Stylized floating tapered concentric discs (echoing the hero!) -->
+                <g class="svg-stack s-top">
+                  <ellipse cx="140" cy="74" rx="82" ry="24" fill="rgba(250,249,246,0.85)" stroke="#151413" stroke-width="1.4"/>
+                  <ellipse cx="140" cy="74" rx="54" ry="15" fill="none" stroke="#a98344" stroke-width="1" stroke-dasharray="4 4"/>
+                  <circle cx="222" cy="74" r="4" fill="#1c8a56"/>
+                </g>
+                <g class="svg-stack s-mid">
+                  <ellipse cx="140" cy="120" rx="64" ry="19" fill="rgba(222,196,160,0.45)" stroke="#a98344" stroke-width="1.4"/>
+                  <circle cx="76" cy="120" r="3.8" fill="#c24e24"/>
+                </g>
+                <g class="svg-stack s-bot">
+                  <ellipse cx="140" cy="162" rx="44" ry="13" fill="rgba(250,249,246,0.9)" stroke="#151413" stroke-width="1.3"/>
+                </g>
+                <!-- Bottom geometric diamond node -->
+                <polygon points="140,186 150,196 140,206 130,196" fill="#151413"/>
+              </svg>
+            </div>
+            <div class="pillar-body">
+              <div class="pillar-meta">
+                <span class="pillar-num">04</span>
+                <span class="pillar-tag">Infrastructure</span>
+              </div>
+              <h3>Cloud &amp; DevOps</h3>
+              <p>Containerized hosting, automated CI/CD pipelines, monitoring, and zero-downtime deployments so your app stays fast.</p>
+              <ul class="mini-tags"><li>Docker</li><li>AWS</li><li>CI/CD</li></ul>
+            </div>
+          </article>
+        </div>
+
+        <!-- Secondary specializations bar -->
+        <div class="extra-capabilities reveal-up">
+          <div class="extra-cap-item">
+            <span class="extra-num">05</span>
+            <div>
+              <h4>UI / UX Design</h4>
+              <p>Clean, user-tested wireframes and interface systems designed in Figma before code starts.</p>
+            </div>
+          </div>
+          <div class="extra-cap-item">
+            <span class="extra-num">06</span>
+            <div>
+              <h4>E-commerce Systems</h4>
+              <p>Custom storefronts with product search, secure checkout, inventory management, and order tracking.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 02 / SELECTED WORK ============ -->
+    <!-- TODO: Replace these sample projects with your real projects (title, summary, stack, live/GitHub URL). -->
+    <section class="section" id="work">
+      <div class="container">
+        <div class="hairline-rule section-rule" aria-hidden="true"><span class="reg">+</span><span class="rule-line"></span><span class="reg">+</span></div>
+
+        <div class="section-header">
+          <div class="section-kicker">02 / Selected Work</div>
+          <div class="section-heading-row">
+            <h2 class="section-title reveal-up">Products I've <em>built.</em></h2>
+            <p class="section-lead reveal-up">
+              A selection of web, mobile, e-commerce, and backend systems engineered from database schema to user interface.
+            </p>
+          </div>
+        </div>
+
+        <div class="work-list">
+
+          <!-- Project 1 -->
+          <article class="project-row reveal-up spotlight-card">
+            <span class="corner tl" aria-hidden="true">+</span>
+            <span class="corner tr" aria-hidden="true">+</span>
+            <span class="corner bl" aria-hidden="true">+</span>
+            <span class="corner br" aria-hidden="true">+</span>
+            <div class="project-info">
+              <div class="project-meta">
+                <span class="project-num">01</span>
+                <span class="project-cat">SaaS Platform</span>
+              </div>
+              <h3>Project One</h3>
+              <p>A subscription analytics dashboard with role-based user accounts, Stripe billing, and real-time reporting built for fast decision-making.</p>
+              <ul class="project-tags"><li>React</li><li>Node.js</li><li>PostgreSQL</li><li>Stripe</li></ul>
+              <button type="button" class="project-link" data-case="project-1">
+                ↳ View case study
+              </button>
+            </div>
+            <div class="project-visual v-dash" data-tilt-3d="5" data-case="project-1" aria-hidden="true">
+              <div class="mock-browser">
+                <div class="mock-bar">
+                  <i></i><i></i><i></i>
+                  <span class="mock-url">app.projectone.io/overview</span>
+                  <span class="mock-badge"><span class="status-dot"></span>Live</span>
+                </div>
+                <div class="mock-dash">
+                  <div class="mock-sidebar">
+                    <span class="active"></span><span></span><span></span><span></span>
+                  </div>
+                  <div class="mock-main">
+                    <div class="mock-kpis">
+                      <div class="kpi"><em>MRR</em><strong>$48.2k</strong></div>
+                      <div class="kpi"><em>Active Users</em><strong>12,840</strong></div>
+                      <div class="kpi"><em>Uptime</em><strong>99.98%</strong></div>
+                    </div>
+                    <div class="mock-chart-box">
+                      <svg class="mock-chart" viewBox="0 0 240 88" preserveAspectRatio="none">
+                        <defs>
+                          <linearGradient id="amberArea" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#c24e24" stop-opacity="0.28"/>
+                            <stop offset="100%" stop-color="#c24e24" stop-opacity="0"/>
+                          </linearGradient>
+                        </defs>
+                        <path d="M0 74 C 30 62, 48 64, 72 48 S 118 28, 148 34 S 198 16, 240 10 L240 88 L0 88 Z" fill="url(#amberArea)"/>
+                        <path class="chart-stroke" pathLength="1" d="M0 74 C 30 62, 48 64, 72 48 S 118 28, 148 34 S 198 16, 240 10" fill="none" stroke="#c24e24" stroke-width="2.2" stroke-linecap="round"/>
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article class="project-row reveal-up spotlight-card">
+            <span class="corner tl" aria-hidden="true">+</span>
+            <span class="corner tr" aria-hidden="true">+</span>
+            <span class="corner bl" aria-hidden="true">+</span>
+            <span class="corner br" aria-hidden="true">+</span>
+            <div class="project-info">
+              <div class="project-meta">
+                <span class="project-num">02</span>
+                <span class="project-cat">Mobile App</span>
+              </div>
+              <h3>Project Two</h3>
+              <p>A cross-platform iOS and Android delivery app featuring live map tracking, background location sync, and instant push notifications.</p>
+              <ul class="project-tags"><li>React Native</li><li>Firebase</li><li>Maps API</li></ul>
+              <button type="button" class="project-link" data-case="project-2">
+                ↳ View case study
+              </button>
+            </div>
+            <div class="project-visual v-mobile" data-tilt-3d="5" data-case="project-2" aria-hidden="true">
+              <div class="mock-phone">
+                <div class="phone-pill"></div>
+                <div class="phone-map">
+                  <svg viewBox="0 0 140 84" preserveAspectRatio="none">
+                    <path class="map-grid" d="M0 24H140M0 56H140M42 0V84M96 0V84" stroke="#d8d4ca" stroke-width="0.6"/>
+                    <path id="deliveryRoute" d="M16 68 C 42 66, 46 28, 76 32 S 106 50, 124 14" fill="none" stroke="#1c8a56" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="4 4"/>
+                    <circle r="4" fill="#c24e24">
+                      <animateMotion dur="4.2s" repeatCount="indefinite"><mpath href="#deliveryRoute"/></animateMotion>
+                    </circle>
+                  </svg>
+                </div>
+                <div class="phone-rows">
+                  <div class="prow"><i></i><span><strong>Courier en route</strong><small>ETA 4 mins · 1.2 km</small></span></div>
+                  <div class="prow"><i></i><span><strong>Order verified</strong><small>Synced via WebSocket</small></span></div>
+                </div>
+                <div class="phone-toast"><span class="status-dot"></span> Arriving in 4 minutes</div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 3 -->
+          <article class="project-row reveal-up spotlight-card">
+            <span class="corner tl" aria-hidden="true">+</span>
+            <span class="corner tr" aria-hidden="true">+</span>
+            <span class="corner bl" aria-hidden="true">+</span>
+            <span class="corner br" aria-hidden="true">+</span>
+            <div class="project-info">
+              <div class="project-meta">
+                <span class="project-num">03</span>
+                <span class="project-cat">E-commerce</span>
+              </div>
+              <h3>Project Three</h3>
+              <p>A modern online storefront with instant product filtering, persistent cart, secure multi-currency checkout, and an internal inventory admin panel.</p>
+              <ul class="project-tags"><li>Next.js</li><li>MongoDB</li><li>Payments</li></ul>
+              <button type="button" class="project-link" data-case="project-3">
+                ↳ View case study
+              </button>
+            </div>
+            <div class="project-visual v-shop" data-tilt-3d="5" data-case="project-3" aria-hidden="true">
+              <div class="mock-store">
+                <div class="store-head">
+                  <span class="store-brand">STUDIO STORE</span>
+                  <span class="store-cart">Cart <b id="cartCount">2</b></span>
+                </div>
+                <div class="store-grid">
+                  <div class="store-card"><div class="sc-img"></div><strong>Module 01</strong><span>$149</span></div>
+                  <div class="store-card"><div class="sc-img sc-amber"></div><strong>Module 02</strong><span>$220</span></div>
+                  <div class="store-card"><div class="sc-img sc-dark"></div><strong>Module 03</strong><span>$89</span></div>
+                </div>
+                <div class="store-toast">✓ Added to cart · Ready for checkout</div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 4 -->
+          <article class="project-row reveal-up spotlight-card">
+            <span class="corner tl" aria-hidden="true">+</span>
+            <span class="corner tr" aria-hidden="true">+</span>
+            <span class="corner bl" aria-hidden="true">+</span>
+            <span class="corner br" aria-hidden="true">+</span>
+            <div class="project-info">
+              <div class="project-meta">
+                <span class="project-num">04</span>
+                <span class="project-cat">Backend &amp; API</span>
+              </div>
+              <h3>Project Four</h3>
+              <p>A high-throughput booking and scheduling API powering web and mobile clients, with JWT auth, Redis job queues, and automated email reminders.</p>
+              <ul class="project-tags"><li>Node.js</li><li>Docker</li><li>AWS</li><li>Redis</li></ul>
+              <button type="button" class="project-link" data-case="project-4">
+                ↳ View case study
+              </button>
+            </div>
+            <div class="project-visual v-api" data-tilt-3d="5" data-case="project-4" aria-hidden="true">
+              <div class="mock-term">
+                <div class="term-head">
+                  <span class="td"></span><span class="td"></span><span class="td"></span>
+                  <em>prod-api-01 · live telemetry</em>
+                </div>
+                <div class="term-body" id="termBody"></div>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 03 / ABOUT ME ============ -->
+    <!-- TODO: Replace the monogram card with your portrait photo (<img src="me.jpg" alt="Pasindu Piumal">) when ready. -->
+    <section class="section section-band" id="about">
+      <div class="container">
+        <div class="hairline-rule section-rule" aria-hidden="true"><span class="reg">+</span><span class="rule-line"></span><span class="reg">+</span></div>
+
+        <div class="section-kicker">03 / About Me</div>
+
+        <p class="editorial-statement" id="statement">
+          I turn ideas into working products. From the first interface sketch to the database schema to launch day, I handle the entire stack—so you work with one engineer who understands every part of your product.
+        </p>
+
+        <div class="about-grid">
+          <div class="about-portrait reveal-up">
+            <div class="portrait-frame spotlight-card" data-tilt-3d="6">
+              <span class="corner tl" aria-hidden="true">+</span>
+              <span class="corner tr" aria-hidden="true">+</span>
+              <span class="corner bl" aria-hidden="true">+</span>
+              <span class="corner br" aria-hidden="true">+</span>
+              <!-- Swap with <img src="me.jpg" alt="Pasindu Piumal" class="portrait-img"> when you add a photo -->
+              <div class="portrait-monogram" aria-hidden="true">
+                <svg viewBox="0 0 40 40">
+                  <path d="M10 32V8h11a7.5 7.5 0 0 1 0 15h-5.5"/>
+                  <rect x="20.5" y="29.2" width="10" height="4" rx="2"/>
+                </svg>
+              </div>
+              <div class="portrait-caption">
+                <strong>Pasindu Piumal</strong>
+                <span>Full-Stack Developer · CS Undergraduate</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-details reveal-up">
+            <h3>A developer who cares about both the code and the business outcome.</h3>
+            <p>
+              I build complete, maintainable software: responsive websites, production web apps, cross-platform mobile apps, APIs, and the cloud infrastructure behind them.
+              Clients work with me for clear communication, realistic timelines, and clean engineering that scales smoothly after launch.
+            </p>
+
+            <div class="skills-matrix">
+              <div class="skill-col">
+                <h4>Frontend</h4>
+                <ul><li>React</li><li>Next.js</li><li>TypeScript</li><li>Tailwind CSS</li></ul>
+              </div>
+              <div class="skill-col">
+                <h4>Backend</h4>
+                <ul><li>Node.js</li><li>Express</li><li>Python</li><li>REST &amp; GraphQL</li></ul>
+              </div>
+              <div class="skill-col">
+                <h4>Data &amp; Cloud</h4>
+                <ul><li>PostgreSQL</li><li>MongoDB</li><li>Docker</li><li>AWS</li></ul>
+              </div>
+              <div class="skill-col">
+                <h4>Mobile &amp; Design</h4>
+                <ul><li>React Native</li><li>Firebase</li><li>Figma</li><li>UI Systems</li></ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 04 / JOURNEY (EDUCATION & AWARDS) ============ -->
+    <!-- TODO: Fill in your real university, dates, certifications, and competition results. -->
+    <section class="section" id="journey">
+      <div class="container">
+        <div class="hairline-rule section-rule" aria-hidden="true"><span class="reg">+</span><span class="rule-line"></span><span class="reg">+</span></div>
+
+        <div class="section-header">
+          <div class="section-kicker">04 / Journey</div>
+          <div class="section-heading-row">
+            <h2 class="section-title reveal-up">Learning, building, and <em>winning.</em></h2>
+            <p class="section-lead reveal-up">
+              Combining Computer Science fundamentals with real-world product engineering and competitive hackathons.
+            </p>
+          </div>
+        </div>
+
+        <div class="journey-grid">
+          <!-- Education Column -->
+          <div class="journey-panel reveal-up">
+            <h3 class="panel-heading">Education &amp; Qualifications</h3>
+            <ol class="index-list">
+              <li class="index-row">
+                <div class="index-date">20XX — Present <span class="badge-live">In progress</span></div>
+                <div class="index-content">
+                  <h4>BSc (Hons) in Computer Science</h4>
+                  <p class="index-org">University name</p>
+                  <p>Undergraduate degree focused on software engineering, database systems, algorithms, and web technologies.</p>
+                </div>
+              </li>
+              <li class="index-row">
+                <div class="index-date">20XX</div>
+                <div class="index-content">
+                  <h4>Certification or Course Name</h4>
+                  <p class="index-org">Issuer (e.g. AWS, Google, Coursera)</p>
+                  <p>Focused training in cloud architecture, backend design, or full-stack deployment.</p>
+                </div>
+              </li>
+              <li class="index-row">
+                <div class="index-date">20XX — 20XX</div>
+                <div class="index-content">
+                  <h4>Secondary Education / A-Levels</h4>
+                  <p class="index-org">School name</p>
+                  <p>Key subjects and academic achievements.</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+
+          <!-- Competitions & Awards Column -->
+          <div class="journey-panel reveal-up">
+            <h3 class="panel-heading">Competitions &amp; Awards</h3>
+            <div class="awards-list">
+              <article class="award-row spotlight-card">
+                <div class="award-rank rank-gold">1st</div>
+                <div class="award-content">
+                  <div class="award-meta">Organizer · 20XX</div>
+                  <h4>Competition Name</h4>
+                  <p>What you engineered and what made the solution stand out to the judging panel.</p>
+                </div>
+                <span class="award-plus" aria-hidden="true">+</span>
+              </article>
+
+              <article class="award-row">
+                <div class="award-rank rank-silver">2nd</div>
+                <div class="award-content">
+                  <div class="award-meta">Organizer · 20XX</div>
+                  <h4>Hackathon Name</h4>
+                  <p>The problem tackled, architecture shipped under time pressure, and final result.</p>
+                </div>
+                <span class="award-plus" aria-hidden="true">+</span>
+              </article>
+
+              <article class="award-row">
+                <div class="award-rank rank-merit">Top 10</div>
+                <div class="award-content">
+                  <div class="award-meta">Organizer · 20XX</div>
+                  <h4>Competition Name</h4>
+                  <p>National finalist placement, team role, and technical highlight.</p>
+                </div>
+                <span class="award-plus" aria-hidden="true">+</span>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 05 / PROCESS (HAIRLINE ACCORDION) ============ -->
+    <section class="section" id="process">
+      <div class="container">
+        <div class="hairline-rule section-rule" aria-hidden="true"><span class="reg">+</span><span class="rule-line"></span><span class="reg">+</span></div>
+
+        <div class="process-layout">
+          <div class="process-intro reveal-up">
+            <div class="section-kicker">05 / Process</div>
+            <h2 class="section-title">From idea to <em>launch.</em></h2>
+            <p class="section-lead">
+              A clear, predictable four-stage engineering workflow with weekly demos and zero guesswork.
+            </p>
+          </div>
+
+          <div class="accordion reveal-up" id="processAccordion">
+            <div class="acc-item is-open">
+              <button class="acc-trigger" type="button" aria-expanded="true">
+                <span class="acc-num">01</span>
+                <span class="acc-title">Discover &amp; Scope</span>
+                <span class="acc-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="acc-panel">
+                <p>We map out your product goals, target users, core features, and timeline—then agree on a clear technical plan before writing a single line of code.</p>
+              </div>
+            </div>
+
+            <div class="acc-item">
+              <button class="acc-trigger" type="button" aria-expanded="false">
+                <span class="acc-num">02</span>
+                <span class="acc-title">Architecture &amp; UI Design</span>
+                <span class="acc-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="acc-panel">
+                <p>I design the database schema, API contracts, and clean interactive screens in Figma so you can review the full user experience early and request changes effortlessly.</p>
+              </div>
+            </div>
+
+            <div class="acc-item">
+              <button class="acc-trigger" type="button" aria-expanded="false">
+                <span class="acc-num">03</span>
+                <span class="acc-title">Full-Stack Engineering</span>
+                <span class="acc-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="acc-panel">
+                <p>I build the frontend, mobile client, backend services, and integrations in weekly milestones—giving you a live staging link to test real progress every week.</p>
+              </div>
+            </div>
+
+            <div class="acc-item">
+              <button class="acc-trigger" type="button" aria-expanded="false">
+                <span class="acc-num">04</span>
+                <span class="acc-title">Launch, Monitor &amp; Support</span>
+                <span class="acc-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="acc-panel">
+                <p>I deploy to production with automated CI/CD, performance monitoring, and clean documentation—then stay available to iterate as real users grow.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 06 / CONTACT & MONUMENTAL QUANTUM FOOTER ============ -->
+    <!-- TODO: Replace hello@example.com and LinkedIn/Instagram URLs with your real contact details. -->
+    <footer class="contact-footer" id="contact">
+      <div class="container">
+        <div class="hairline-rule section-rule" aria-hidden="true"><span class="reg">+</span><span class="rule-line"></span><span class="reg">+</span></div>
+
+        <div class="footer-top">
+          <div class="footer-lead reveal-up">
+            <div class="section-kicker">06 / Contact</div>
+            <h2 class="footer-title">Let's build something <em>great together.</em></h2>
+            <p class="footer-sub">Have a product idea, freelance project, or full-stack role in mind? Send a message below or email me directly—I reply within a day.</p>
+          </div>
+
+          <a href="#top" class="scroll-top-box" aria-label="Scroll back to top">
+            <span class="st-label">SCROLL</span>
+            <span class="st-arrow" aria-hidden="true">↑</span>
+            <span class="st-label">TO TOP</span>
+          </a>
+        </div>
+
+        <!-- Inline Client Contact Form (GitHub Pages ready: add Formspree/Web3Forms endpoint URL to data-endpoint) -->
+        <form class="contact-form-card spotlight-card reveal-up" id="contactForm" data-endpoint="" novalidate>
+          <span class="corner tl" aria-hidden="true">+</span>
+          <span class="corner tr" aria-hidden="true">+</span>
+          <span class="corner bl" aria-hidden="true">+</span>
+          <span class="corner br" aria-hidden="true">+</span>
+          <div class="form-grid">
+            <label class="field">
+              <span>Your name</span>
+              <input type="text" name="name" placeholder="Alex Rivera" required autocomplete="name">
+            </label>
+            <label class="field">
+              <span>Email address</span>
+              <input type="email" name="email" placeholder="alex@company.com" required autocomplete="email">
+            </label>
+            <label class="field">
+              <span>Project type</span>
+              <select name="type">
+                <option value="Web Application">Web Application / SaaS</option>
+                <option value="Mobile App">Mobile App (iOS &amp; Android)</option>
+                <option value="Backend & API">Backend, API &amp; Cloud</option>
+                <option value="Full-Stack Product">Complete End-to-End Product</option>
+                <option value="Job / Collaboration">Engineering Role / Other</option>
+              </select>
+            </label>
+            <label class="field field-full">
+              <span>Tell me about your project</span>
+              <textarea name="message" rows="3" placeholder="What are you building, and what timeline are you aiming for?" required></textarea>
+            </label>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary" id="contactSubmitBtn">
+              Send message
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </button>
+            <span class="form-note" id="contactFormStatus">No spam—messages go straight to my inbox.</span>
+          </div>
+        </form>
+      </div>
+
+      <!-- Monumental interactive dotted 3D globe rising behind frosted glass email CTA -->
+      <div class="footer-monument" id="footerMonument">
+        <canvas class="footer-globe-canvas" id="footerGlobeCanvas" aria-hidden="true"></canvas>
+
+        <div class="email-glass-wrap">
+          <span class="corner tl" aria-hidden="true">+</span>
+          <span class="corner tr" aria-hidden="true">+</span>
+          <span class="corner bl" aria-hidden="true">+</span>
+          <span class="corner br" aria-hidden="true">+</span>
+          <div class="email-kicker">DIRECT INQUIRIES &amp; PROJECTS</div>
+          <div class="email-glass-card">
+            <a href="mailto:hello@example.com" class="email-link">
+              <span class="email-arrow" aria-hidden="true">↳</span>
+              <span>hello@example.com</span>
+            </a>
+            <button type="button" class="copy-email-btn" id="copyEmailBtn" data-email="hello@example.com" title="Press C to copy">
+              <span id="copyEmailText">Copy</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom bar -->
+      <div class="container footer-bottom">
+        <span class="footer-copy">© <span id="year"></span> Pasindu Piumal</span>
+
+        <ul class="footer-socials">
+          <li><a href="https://github.com/whoispasindu" target="_blank" rel="noopener noreferrer">↳ GitHub</a></li>
+          <li><a href="#contact" data-placeholder-social="LinkedIn">↳ LinkedIn</a></li>
+          <li><a href="#contact" data-placeholder-social="Instagram">↳ Instagram</a></li>
+        </ul>
+
+        <span class="footer-shortcut">Press <kbd>C</kbd> to copy email</span>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- Interactive Case-Study Slide-Over Drawer -->
+  <div class="drawer-backdrop" id="caseBackdrop" aria-hidden="true"></div>
+  <aside class="case-drawer" id="caseDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true">
+    <div class="drawer-header">
+      <div class="drawer-meta">
+        <span class="drawer-num" id="drawerNum">01</span>
+        <span class="drawer-cat" id="drawerCat">SaaS Platform</span>
+      </div>
+      <button type="button" class="drawer-close" id="drawerClose" aria-label="Close case study">✕</button>
+    </div>
+    <div class="drawer-body">
+      <h2 class="drawer-title" id="drawerTitle">Project One</h2>
+      <p class="drawer-summary" id="drawerSummary"></p>
+
+      <div class="drawer-metrics" id="drawerMetrics"></div>
+
+      <div class="drawer-section">
+        <h3>Problem &amp; Context</h3>
+        <p id="drawerProblem"></p>
+      </div>
+
+      <div class="drawer-section">
+        <h3>Architecture &amp; Engineering</h3>
+        <p id="drawerArch"></p>
+      </div>
+
+      <div class="drawer-section">
+        <h3>Key Highlights</h3>
+        <ul class="drawer-highlights" id="drawerHighlights"></ul>
+      </div>
+
+      <div class="drawer-section">
+        <h3>Tech Stack</h3>
+        <ul class="project-tags" id="drawerTags"></ul>
+      </div>
+
+      <div class="drawer-actions">
+        <a href="#contact" class="btn btn-primary" id="drawerContactBtn">Discuss a similar build →</a>
+        <a href="https://github.com/whoispasindu" target="_blank" rel="noopener noreferrer" class="btn btn-outline" id="drawerRepoBtn">View on GitHub ↗</a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Subtle toast notification for copy / placeholder feedback -->
+  <div class="toast" id="siteToast" role="status" aria-live="polite"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="script.js"></script>
+  <script type="module" src="quantum-hero.js"></script>
 </body>
 </html>
